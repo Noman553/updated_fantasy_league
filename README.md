@@ -1,88 +1,103 @@
-# Dugout — Week 3 starter
+# 🏏 Dugout — Fantasy Cricket Scoring Engine & Analytics
 
-Week 3 adds the scoreboard. NumPy scores every ball, pandas reports on a whole
-season, and the class leaderboard stops being something I print for you and
-becomes something your own code produces.
+Dugout is a Python-based fantasy cricket scoring engine, season analytics suite, and API service. Built with **NumPy**, **pandas**, and **FastAPI**, it processes ball-by-ball match telemetry to calculate player fantasy points, analyze historical season performance, and generate live league leaderboards.
 
-## What is already here
+---
 
-Weeks 1 and 2, unchanged: `models.py`, `loader.py`, `rules.py`, `errors.py`,
-`matches.py`, `api.py`. If you have been committing, this is your own code and
-you can use your own copy instead.
+## 📂 Project Architecture
 
-One new module is **given to you**:
+### Core Modules (Weeks 1–2)
+Foundation files from earlier milestones (compatible with your own committed implementations):
+* `dugout/models.py` — Core data structures for players, teams, and matches.
+* `dugout/loader.py` — Data ingestion utilities for JSON match files and CSV datasets.
+* `dugout/rules.py` — Fantasy team validation and credit constraints.
+* `dugout/errors.py` — Custom exception classes (e.g., `InvalidTeamError`).
+* `dugout/matches.py` — Match-level parsing and state helpers.
+* `dugout/tally.py` *(Provided)* — Extracts ball-by-ball run arrays (NumPy) alongside wicket and catch counts for every player in a match. Do not modify.
 
-- `dugout/tally.py` — walks a match file and returns, for every player, their
-  runs ball by ball as a NumPy array plus their wicket and catch counts. It is
-  the Session 6 nested loop and nothing more. Read it once; you do not write it
-  and it is not marked.
+### Week 3 Deliverables (To Implement)
+Implement the functions in the files below by replacing `pass` statements. **Tip:** Work top-to-bottom within each file, as lower functions build directly upon earlier helpers.
 
-## What you write
+| File | Sessions | Functions | Purpose |
+| :--- | :---: | :---: | :--- |
+| `dugout/points.py` | 9 & 10 | 18 | Vectorized NumPy calculations for batting, bowling, and fielding fantasy points. |
+| `dugout/season.py` | 11 | 9 | Historical season analysis using pandas (`deliveries.csv`) to evaluate player value. |
+| `dugout/report.py` | 12 | 6 | Generates full-season summary reports and official class standings. |
+| `dugout/api.py` | 10 | 1 | Exposes the `GET /teams/{id}/points` endpoint to serve team scores via API. |
 
-| File | Sessions | Functions |
-|---|---|---|
-| `dugout/points.py` | 9 and 10 | 18 |
-| `dugout/season.py` | 11 | 9 |
-| `dugout/report.py` | 12 | 6 |
-| `dugout/api.py` | 10 | 1 (`GET /teams/{id}/points`) |
+---
 
-Every one arrives with its name, its docstring and the word `pass`. Deleting
-`pass` and writing the body is the deliverable. Work down each file in order:
-the functions near the top are two or three lines and the ones below them are
-built out of the ones above.
+## 📊 Datasets & Reference Files
 
-## Telling whether you are right
+The `data/` directory separates **historical data** (used for player valuation) from **current season data** (used for live league scoring):
 
+| Path | Description |
+| :--- | :--- |
+| `data/matches/match_01..12.json` | **Current Season:** Ball-by-ball JSON logs for the 12 matches played so far. |
+| `data/deliveries.csv` | **Last Season:** Complete historical dataset (7,672 deliveries) for statistical analysis. |
+| `data/worked_innings.csv` | Sample batting innings (ball-by-ball) for testing Session 9 functions. |
+| `data/worked_spells.csv` | Sample bowling spells (ball-by-ball) for testing Session 9 functions. |
+| `data/*_key.csv` | Ground-truth answer keys corresponding to the worked examples. |
+| `data/expected_points.csv` | Reference player point totals across matches 5 through 9. |
+| `data/reference_report.csv` | Target output schema and values for the Session 12 report. |
+| `data/leaderboard_after_match12.csv` | Official class standings after Match 12. |
+
+---
+
+## ⚙️ Installation & Setup
+
+1. **Create and activate a virtual environment:**
+   ```bash
+   python -m venv .venv
+
+   # Windows (Command Prompt / PowerShell)
+   .venv\Scripts\activate
+
+   # Windows (Git Bash)
+   source .venv/Scripts/activate
+
+   # macOS / Linux
+   source .venv/bin/activate
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. **Verify the dataset:**
+   ```bash
+   python -c "import pandas; print(pandas.read_csv('data/deliveries.csv').shape)"
+   ```
+   Expected output: `(7672, 22)`
+
+---
+
+## 🧪 Testing & Verification
+
+Run the verification scripts incrementally (every 2–3 functions) rather than waiting until everything is written:
+
+```bash
+# Run automated checks for Sessions 9 & 10 (42 assertions)
+# Outputs: 'ok', 'WRONG' (with expected vs. actual), or '--' (unstarted)
+python check_points.py
+
+# Validate Session 11 & 12 DataFrame outputs column-by-column
+python check_report.py
+
+# Calculate your own fantasy team's current season score
+python score.py
+
+# Print answers to the six historical season analysis questions
+python -m dugout.season
+
+# Generate the full-season report and class leaderboard
+python -m dugout.report
 ```
-python check_points.py     # Sessions 9 and 10, 42 checks
-python check_report.py     # Sessions 11 and 12, column by column
-python score.py            # your own team's season, as far as it works
-python -m dugout.season    # the six season questions
-python -m dugout.report    # the report and the leaderboard
-```
 
-`check_points.py` prints one line per function: `ok`, `WRONG` with the two
-numbers, or `--` for one you have not started. Run it every two or three
-functions rather than at the end of the night.
+---
 
-## Setup
+## 📅 Submission & Attribution
 
-```
-python -m venv .venv
-.venv\Scripts\activate          # Windows
-source .venv/bin/activate       # macOS or Linux
-pip install -r requirements.txt
-```
-
-Then check the data arrived:
-
-```
-python -c "import pandas; print(pandas.read_csv('data/deliveries.csv').shape)"
-```
-
-`(7672, 22)` means you are ready.
-
-## The data
-
-| File | What it is |
-|---|---|
-| `data/matches/match_01..12.json` | This season, the twelve matches released so far |
-| `data/deliveries.csv` | **Last** season, every ball, 7,672 rows |
-| `data/worked_innings.csv` | Five innings, ball by ball, for Session 9 |
-| `data/worked_spells.csv` | Four bowling spells, ball by ball |
-| `data/*_key.csv` | The answers to those, so you can check yourself |
-| `data/expected_points.csv` | Every player's points in matches 5 to 9 |
-| `data/reference_report.csv` | What your Session 12 report should look like |
-| `data/leaderboard_after_match12.csv` | The official class standings |
-
-Two seasons, on purpose. `deliveries.csv` is last season, finished, and it is
-what you analyse: it tells you who is worth their credits. The match files are
-this season, still being played, and they are what the league is scored on.
-
-Match data from [Cricsheet](https://cricsheet.org), free to use. Credit it in
-your README in Week 4.
-
-## Due
-
-Deliverable 3, Friday 4 December, 11:59 PM. Read
-`Week3_05_Deliverable_3_Brief.docx` for what is checked.
+* **Deadline:** Deliverable 3 is due **Friday, December 4 at 11:59 PM** (refer to `Week3_05_Deliverable_3_Brief.docx` for grading criteria).
+* **Data Attribution:** Ball-by-ball cricket match data is sourced from [Cricsheet](https://cricsheet.org) and used under its open data terms.
