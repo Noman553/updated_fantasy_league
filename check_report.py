@@ -1,11 +1,3 @@
-"""Tell me where my report disagrees with the reference.
-
-    python check_report.py
-
-It compares your build_report() with data/reference_report.csv column by column
-and prints the first few rows that differ. It does not mark anything; it is here
-so that "mine looks about right" is never the test.
-"""
 
 import numpy as np
 import pandas as pd

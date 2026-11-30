@@ -3,7 +3,7 @@ from dugout.tally import BOWLER_WICKETS
 
 
 def load_deliveries(path="data/deliveries.csv"):
-    """Return the deliveries file as a DataFrame."""
+    """Return the de    liveries file as a DataFrame."""
     return pd.read_csv(path).fillna({"wicket_kind": "", "player_out": "", "fielder": ""})
 
 
@@ -95,6 +95,23 @@ def main():
 
     print("6. Leading wicket-takers")
     print(wickets_by_bowler(df), "\n")
+
+df = pd.read_csv("data/deliveries.csv")
+
+print(df.groupby("batting_team")["total_runs"].sum().sort_values(ascending=False), "\n")
+
+# 2. For each batter: their runs, their balls faced, and how many matches they played
+print("For each batter: their runs, their balls faced, and how many matches they played")
+print(df.groupby("batter").agg(
+    runs=("runs_off_bat", "sum"),
+    balls_faced=("legal_ball", "sum"),
+    matches=("match_id", "nunique"),
+).head(10), "\n")
+
+# 3. Which bowler conceded the most runs? (off the bat, wides, and no-balls only)
+print(" Which bowler conceded the most runs? (off the bat, wides, and no-balls only)")
+df["conceded"] = df["runs_off_bat"] + df["wides"] + df["noballs"]
+print(df.groupby("bowler")["conceded"].sum().sort_values(ascending=False).head(5))
 
 
 if __name__ == "__main__":

@@ -1,13 +1,3 @@
-"""Score your own team with whatever you have written so far.
-
-    python score.py
-
-GIVEN TO YOU. Not part of the deliverable. It calls your functions and prints
-what comes back, so that you can watch your own team's season appear as the
-engine comes alive. Early on it will say that functions are missing. That is
-the point: run it again after every two or three.
-"""
-
 from dugout.errors import PlayerNotFoundError
 from dugout.loader import load_players, load_team, load_teams
 from dugout.matches import load_match
